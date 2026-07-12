@@ -2468,7 +2468,7 @@ def _model_flow_vertex(config, current_model=""):
         save_config(cfg)
         deactivate_provider()
 
-        print(f"  Default model set to: {selected} (via Google Vertex AI, {region})")
+        print(f"  Default model set to: {selected} (via Google Cloud Agent Platform / Vertex AI, {region})")
     else:
         print("  No change.")
 

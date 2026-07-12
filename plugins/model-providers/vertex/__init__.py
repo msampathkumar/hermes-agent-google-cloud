@@ -64,7 +64,7 @@ class VertexProfile(ProviderProfile):
 
 vertex = VertexProfile(
     name="vertex",
-    aliases=("google-vertex", "vertex-ai", "gcp-vertex"),
+    aliases=("google-vertex", "vertex-ai", "gcp-vertex", "agent-platform"),
     api_mode="chat_completions",
     env_vars=(),  # OAuth2 via service account / ADC — not a static key env var
     base_url="https://aiplatform.googleapis.com",  # real base_url computed at runtime
