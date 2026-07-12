@@ -1896,7 +1896,14 @@ def switch_model(agent, new_model, new_provider, api_key='', base_url='', api_mo
         new_norm_provider = (new_provider or "").strip().lower()
         if base_url:
             agent.base_url = base_url
-        elif old_norm_provider != new_norm_provider:
+        elif old_norm_provider != new_norm_provider and not (
+            api_mode == "anthropic_messages" and new_norm_provider == "vertex"
+        ):
+            # Claude-on-Vertex (anthropic_messages + provider=vertex) builds
+            # its endpoint from project/region inside the AnthropicVertex SDK
+            # and legitimately carries no base_url, so an empty value here is
+            # expected — not a failed upstream resolution. Exempt it from the
+            # #47828 guard instead of raising.
             raise ValueError(
                 f"switch_model: no base_url resolved for provider "
                 f"'{new_provider}' (switching from '{old_provider}'); "
