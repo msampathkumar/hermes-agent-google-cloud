@@ -189,6 +189,32 @@ def _xai_curated_models() -> list[str]:
 
 _PROVIDER_MODELS: dict[str, list[str]] = {
     "moa": ["default"],
+    # Google Cloud Agent Platform / Vertex AI. Vertex has no /models listing
+    # route, so this is a curated picker catalog. Two wire protocols share the
+    # one `vertex` provider (see agent/anthropic_vertex_adapter.is_anthropic_vertex_model):
+    #   * google/gemini-*  -> chat_completions via the OpenAI-compat aggregator
+    #   * anthropic/claude-* -> anthropic_messages via the AnthropicVertex SDK
+    #     (each Claude model must be enabled once in the project's Vertex Model
+    #     Garden). Claude on Vertex is served from the `global` region.
+    "vertex": [
+        # Gemini
+        "google/gemini-3.1-pro-preview",
+        "google/gemini-3-pro-preview",
+        "google/gemini-3.5-flash",
+        "google/gemini-3-flash-preview",
+        "google/gemini-3.1-flash-lite",
+        "google/gemini-2.5-pro",
+        "google/gemini-2.5-flash",
+        # Anthropic Claude (Model Garden)
+        "anthropic/claude-opus-4-8",
+        "anthropic/claude-opus-4-7",
+        "anthropic/claude-sonnet-5",
+        "anthropic/claude-sonnet-4-6",
+        "anthropic/claude-haiku-4-5",
+        "anthropic/claude-opus-4-6",
+        "anthropic/claude-opus-4-5",
+        "anthropic/claude-opus-4-1",
+    ],
     "nous": [
         # Anthropic
         "anthropic/claude-fable-5",
